@@ -35,15 +35,19 @@ The MIDI is the source of truth. Songsmith makes as few decisions for you as it 
 ### Create
 - Playback in two modes: plain MIDI, or **LOTRO** mode using LOTRO instrument sounds at your written dynamics
 - Loudness meter per part, coloured against each instrument's measured dynamic thresholds
-- **Render** to LOTRO ABC, WAV, FLAC, Ogg Vorbis, MP3 (needs `lame` installed) or MIDI, with diagnostics and a polyphony histogram
+- **Render** to LOTRO ABC, WAV, FLAC, Ogg Vorbis, MP3 or MIDI, with diagnostics and a polyphony histogram
 - Seventeen built-in themes plus your own custom themes, and hover tips you can turn down or off
 
 ## Download
 
-1. Open the [Releases](../../releases) page and download the latest `song-smith-windows.zip`.
-2. Unzip it anywhere and double-click `song-smith.exe`.
+1. Open the [Releases](../../releases) page and download the latest `song-smith-setup-<version>.exe`.
+2. Run it. It installs Songsmith, the ABC Player and the LOTRO instrument sounds.
 
-Playback works out of the box with the bundled General MIDI SoundFont. For LOTRO instrument sounds, download `SongSmith-LOTRO.sf2` from the [SoundFonts release](../../releases/tag/soundfonts), then put it in the `resources` folder next to `song-smith.exe`.
+The installer is not signed, so the first time you run it Windows shows this box:
+
+![Windows protected your PC](docs/windows-protected-your-pc.png)
+
+Click **More info**, then **Run anyway**.
 
 Windows only (64-bit).
 
@@ -57,7 +61,7 @@ Windows only (64-bit).
 
 ## Command-line converter
 
-The zip also includes `engines/forge.exe`, the converter that Songsmith uses. Run `forge.exe --help` to convert MIDI to ABC from a terminal.
+The installer also installs `engines/forge.exe`, the converter that Songsmith uses. Run `forge.exe --help` to convert MIDI to ABC from a terminal.
 
 ## Feedback
 
@@ -67,8 +71,8 @@ For questions, help and general discussion, join the [Songsmith Discord](https:/
 
 ## Credits and licences
 
-- The bundled playback SoundFont is the GPL-2 TimGM6mb bank, renamed `SongSmith.sf2`. Its licence text and notice are in the zip under `licenses/`.
-- `SongSmith-LOTRO.sf2` is derived from the LOTRO instrument bank in Maestro, credited to Standing Stone Games.
-- Built with [JUCE](https://juce.com) and [TinySoundFont](https://github.com/schellingb/TinySoundFont) (MIT).
+- The bundled playback SoundFont is the GPL-2 TimGM6mb bank, renamed `SongSmith.sf2`. Its licence text and notice are installed under `resources/licenses/`.
+- `SongSmith-LOTRO.sf2` was built by the Songsmith project. Its instrument sounds come from the game and are © Standing Stone Games.
+- Built with [JUCE](https://juce.com) and [TinySoundFont](https://github.com/schellingb/TinySoundFont) (MIT). The GS, XG and GM2 instrument names come from [JZZ-midi-GM](https://github.com/jazz-soft/JZZ-midi-GM) (MIT).
 
 *The Lord of the Rings Online* is a trademark of Standing Stone Games. Songsmith is an independent fan tool and is not affiliated with or endorsed by Standing Stone Games, Middle-earth Enterprises or the Tolkien Estate.
