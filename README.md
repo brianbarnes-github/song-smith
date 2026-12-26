@@ -4,7 +4,7 @@
 
 # Songsmith
 
-**Songsmith** is a Windows MIDI editor and ABC creator for *The Lord of the Rings Online*. Open any MIDI file, shape it in a piano-roll editor, hear it through LOTRO-style instrument sounds, and render a LOTRO-ready ABC file that keeps the feel, beat and rhythm of your music.
+**Songsmith** is a MIDI editor and ABC creator for *The Lord of the Rings Online*, for Windows, Linux and macOS. Open any MIDI file, shape it in a piano-roll editor, hear it through LOTRO-style instrument sounds, and render a LOTRO-ready ABC file that keeps the feel, beat and rhythm of your music.
 
 > Songsmith is a work in progress and is shared for early testing. Feedback is welcome; see [Feedback](#feedback).
 
@@ -40,8 +40,12 @@ The MIDI is the source of truth. Songsmith makes as few decisions for you as it 
 
 ## Download
 
-1. Open the [Releases](../../releases) page and download the latest `song-smith-setup-<version>.exe`.
-2. Run it. It installs Songsmith, the ABC Player and the LOTRO instrument sounds.
+Open the [Releases](../../releases) page. Each release holds one file per system, with Songsmith, the ABC Player and the LOTRO instrument sounds in it.
+
+### Windows (64-bit)
+
+1. Download the latest `song-smith-setup-<version>.exe`.
+2. Run it.
 
 The installer is not signed, so the first time you run it Windows shows this box:
 
@@ -49,7 +53,22 @@ The installer is not signed, so the first time you run it Windows shows this box
 
 Click **More info**, then **Run anyway**.
 
-Windows only (64-bit).
+### Linux (64-bit Intel or AMD)
+
+1. Download `Songsmith-<version>-x86_64.AppImage`.
+2. Mark it as runnable and start it: `chmod +x Songsmith-<version>-x86_64.AppImage`, then `./Songsmith-<version>-x86_64.AppImage`.
+
+It needs Ubuntu 24.04, Debian 13, Fedora 40 or a newer system. Run it once with `--install` to add both programs to your applications menu.
+
+### macOS (11 or newer, Apple Silicon or Intel)
+
+1. Download `Songsmith-<version>-macos.dmg` and open it.
+2. Drag both apps, Songsmith and Songsmith ABC Player, to Applications, and keep them in the same folder.
+3. The apps are not signed with an Apple certificate, so macOS blocks the first open of each. Try to open the app, then allow it under **System Settings ▸ Privacy & Security ▸ Open Anyway**.
+
+On a Mac, press Cmd where Songsmith says Ctrl.
+
+The Linux and macOS versions are new and in their first beta. Band Helper and the ABC Player's Game files sound are Windows only.
 
 ## Quick start
 
@@ -61,7 +80,7 @@ Windows only (64-bit).
 
 ## Command-line converter
 
-The installer also installs `engines/forge.exe`, the converter that Songsmith uses. Run `forge.exe --help` to convert MIDI to ABC from a terminal.
+The Windows installer also installs `engines/forge.exe`, the converter that Songsmith uses. Run `forge.exe --help` to convert MIDI to ABC from a terminal. On Linux it is the AppImage's `--forge` option, and on a Mac it is `forge` inside `Songsmith.app/Contents/MacOS`.
 
 ## Feedback
 
