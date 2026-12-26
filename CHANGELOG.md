@@ -10,6 +10,17 @@ short (15,000 bytes at most).
 This file starts at the first public beta. What changed during development is in
 `docs/history/CHANGELOG-development.md`.
 
+## 0.9.3 - 2026-12-26
+
+- Importing an ABC file: each new part now gets the instrument its ABC part names. Before, the exact instrument was lost: Misty Mountain Harp became Harp, and Bassoon, Lonely Mountain Bassoon or Jaunty Knells became whatever Preferences > Default Instruments gives that kind of instrument. A part whose instrument you change in the import dialog still follows Default Instruments (#277).
+- macOS, Aulë wizard: holding Cmd while dropping a track chip on a part now copies it, as Ctrl does on Windows and Linux. On a Mac the keyboard shortcuts use Cmd where the menus and tips say Ctrl, and the menus stay inside the window (#269).
+- New: a macOS package. One file, `Songsmith-<version>-macos.dmg`, holds two apps, Songsmith and Songsmith ABC Player, for Apple Silicon and Intel Macs (macOS 11 or newer). Drag both to Applications and keep them in the same folder: the ABC player uses the SoundFonts inside Songsmith's app. The command-line converter is inside Songsmith's app. The apps are not signed with an Apple certificate, so macOS blocks the first open of each: allow it once in System Settings > Privacy & Security > Open Anyway (#268).
+- Wording: Preferences > Folders now says "the default folder" instead of "the Windows default", and the Save Support Bundle notice says "your user name". On Linux and macOS, System Scan, Test Sound and the session log no longer name Windows, the Volume Mixer or an `.exe`; on Windows those reports read as before (#275).
+- New: a Linux package. One file, `Songsmith-<version>-x86_64.AppImage`, holds Songsmith, the ABC player, the command-line converter and the three SoundFonts. Mark it as runnable and start it; an `.abc` file given to it opens in the ABC player. Run it once with `--install` to add both programs to the applications menu and to open `.songsmith` and `.abc` files from the file manager (`--uninstall` removes that again). It needs Ubuntu 24.04, Debian 13, Fedora 40 or a newer system (#264).
+- Linux: the settings, with the Maps, Bands and Recovery folders beside them, are now kept in `~/.config/SongSmith` (the ABC player's in `~/.config/SongSmithAbcPlayer`) instead of a plain folder in the home folder; `XDG_CONFIG_HOME` is followed when it is set. System Scan no longer warns that the program runs from a Temp folder. Nothing changes on Windows (#263).
+- Off Windows, the Windows-only features are no longer offered: Help > Register File Types (and its row in Preferences > Shortcuts), the ABC player's Game files sound with its settings page and System Scan rows, and the Windows volume rows of System Scan and Test Sound. Nothing changes on Windows (#262).
+- Render: Open in ABC Player no longer depends on the Windows file name of the ABC player, so it also works on Linux. Its hover tip now says "the ABC player" and "Songsmith" instead of naming the two `.exe` files (#261).
+
 ## 0.9.2 - 2026-12-20
 
 - MIDI editor, velocity lane: a lasso now picks a lollipop only when it touches the round head, not the stem. Draw a box low in the lane to pick just the quiet notes, then drag them up together (#258).
